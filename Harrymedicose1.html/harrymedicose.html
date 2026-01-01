@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harry Medicose - Animal & Human Medicines | Godikan, Sirsa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== CSS STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0A4A7A;
+            --animal-green: #2E7D32;
+            --human-blue: #1565C0;
+            --emergency-red: #D32F2F;
+            --accent-orange: #FF8C42;
+            --light-bg: #F8F9FA;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Emergency Alert */
+        .emergency-alert {
+            background: linear-gradient(90deg, var(--emergency-red), #FF5252);
+            color: white;
+            padding: 12px 0;
+            text-align: center;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .emergency-icon {
+            font-size: 20px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .emergency-btn {
+            background: white;
+            color: var(--emergency-red);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .emergency-btn:hover {
+            background: #FFEBEE;
+            transform: scale(1.05);
+        }
+
+        /* Header */
+        .header-top {
+            background: var(--primary-blue);
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-info i {
+            margin-right: 8px;
+        }
+
+        .main-nav {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: var(--primary-blue);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: var(--light-bg);
+            color: var(--primary-blue);
+        }
+
+        .nav-menu a.active {
+            font-weight: 600;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-prescription {
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-prescription:hover {
+            background: #E67E22;
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%);
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-tagline {
+            color: var(--animal-green);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: var(--animal-green);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .call-btn, .whatsapp-btn-large, .direction-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .call-btn {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .whatsapp-btn-large {
+            background: #25D366;
+            color: white;
+        }
+
+        .direction-btn {
+            background: var(--accent-orange);
+            color: white;
+        }
+
+        .call-btn:hover, .whatsapp-btn-large:hover, .direction-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .features {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+
+        .feature i {
+            background: var(--light-bg);
+            padding: 10px;
+            border-radius: 50%;
+            color: var(--primary-blue);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .image-frame {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 8px solid white;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 5px solid;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .human-category {
+            border-color: var(--human-blue);
+        }
+
+        .animal-category {
+            border-color: var(--animal-green);
+        }
+
+        .other-category {
+            border-color: var(--accent-orange);
+        }
+
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .human-category .category-icon {
+            color: var(--human-blue);
+        }
+
+        .animal-category .category-icon {
+            color: var(--animal-green);
+        }
+
+        .other-category .category-icon {
+            color: var(--accent-orange);
+        }
+
+        .category-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .medicine-list {
+            list-style: none;
+        }
+
+        .medicine-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+        }
+
+        .medicine-list li:last-child {
+            border-bottom: none;
+        }
+
+        .medicine-list i {
+            color: var(--primary-blue);
+            width: 20px;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .feature-item i {
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-item h4 {
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .feature-item p {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .contact-card {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-icon {
+            background: var(--primary-blue);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .contact-details p {
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .map-container {
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .map-placeholder i {
+            font-size: 60px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .map-placeholder h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .map-placeholder p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* Emergency Widget */
+        .emergency-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .emergency-floating-btn {
+            background: linear-gradient(45deg, var(--emergency-red), #FF5252);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(211, 47, 47, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+        }
+
+        .emergency-floating-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .emergency-floating-btn i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .emergency-floating-btn span {
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .order-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .order-option {
+            background: var(--light-bg);
+            border: 2px solid #ddd;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-option:hover {
+            border-color: var(--primary-blue);
+            background: white;
+            transform: translateY(-5px);
+        }
+
+        .order-option i {
+            font-size: 32px;
+        }
+
+        .order-option:nth-child(1) i { color: #25D366; }
+        .order-option:nth-child(2) i { color: var(--primary-blue); }
+        .order-option:nth-child(3) i { color: var(--accent-orange); }
+
+        .prescription-form {
+            margin-top: 30px;
+        }
+
+        .prescription-form h3 {
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        #medicineRequest {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #083c63;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .footer-logo h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .footer-description {
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .footer-col h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .contact-info li, .emergency-contacts li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-container,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .user-actions {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+            }
+            
+            .features {
+                justify-content: center;
+            }
+            
+            .emergency-alert {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px 20px;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text h1 {
+                font-size: 20px;
+            }
+            
+            .hero-title {
+                font-size: 26px;
+            }
+            
+            .category-card {
+                padding: 20px;
+            }
+            
+            .contact-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HTML CONTENT ========== -->
+    <!-- Emergency Alert -->
+    <div class="emergency-alert">
+        <span class="emergency-icon">🚨</span>
+        <span class="alert-text">24/7 Emergency Animal & Human Medicines Available | Call: <strong>+91 75040 04977</strong></span>
+        <button class="emergency-btn" onclick="callEmergency()">
+            <i class="fas fa-phone-alt"></i> Call Now
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-info">
+                    <span><i class="fas fa-clock"></i> Open: 8AM-10PM | Emergency: 24/7</span>
+                    <span><i class="fas fa-phone"></i> +91 75040 04977</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Village Godikan, Sirsa, Haryana</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="container nav-container">
+                <!-- Logo -->
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>HARRY MEDICOSE</h1>
+                        <p>Animal & Human Medicines Store</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#human-med"><i class="fas fa-user-injured"></i> Human Medicines</a></li>
+                    <li><a href="#animal-med"><i class="fas fa-paw"></i> Animal Medicines</a></li>
+                    <li><a href="#categories"><i class="fas fa-th-large"></i> Categories</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="#contact"><i class="fas fa-map-marker-alt"></i> Location</a></li>
+                </ul>
+
+                <!-- Quick Actions -->
+                <div class="user-actions">
+                    <button class="btn-prescription" onclick="openPrescriptionModal()">
+                        <i class="fas fa-prescription"></i> Order Medicines
+                    </button>
+                    <button class="whatsapp-btn" onclick="openWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </button>
+                </div>
+
+                <!-- Mobile Menu -->
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h2 class="hero-tagline">Serving Village Godikan Since 1995</h2>
+                <h1 class="hero-title">Complete Medical Store for <span class="highlight">Humans & Animals</span></h1>
+                <p class="hero-subtitle">All types of medicines available for humans, cattle, pets, and farm animals</p>
+                
+                <!-- Quick Contact -->
+                <div class="contact-buttons">
+                    <button class="call-btn" onclick="callNow()">
+                        <i class="fas fa-phone"></i> Call +91 75040 04977
+                    </button>
+                    <button class="whatsapp-btn-large" onclick="openWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Order
+                    </button>
+                    <button class="direction-btn" onclick="openDirections()">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </button>
+                </div>
+
+                <!-- Features -->
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-truck"></i>
+                        <span>Free Home Delivery</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Emergency</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Genuine Medicines</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-rupee-sign"></i>
+                        <span>Best Prices</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-frame">
+                    <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pharmacy Store">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medicine Categories -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h2 class="section-title">Our Medicine Categories</h2>
+            <p class="section-subtitle">Complete range for all your medical needs</p>
+            
+            <div class="categories-grid">
+                <!-- Human Medicines -->
+                <div class="category-card human-category" id="human-med">
+                    <div class="category-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Human Medicines</h3>
+                    <ul class="medicine-list">
+                        <li><i class="fas fa-capsules"></i> Antibiotics & Pain Killers</li>
+                        <li><i class="fas fa-heartbeat"></i> Cardiac & Diabetes</li>
+                        <li><i class="fas fa-lungs"></i> Respiratory & Asthma</li>
+                        <li><i class="fas fa-brain"></i> Neurological Medicines</li>
+                        <li><i class="fas fa-baby"></i> Children's Medicines</li>
+                        <li><i class="fas fa-syringe"></i> Injections & IV Fluids</li>
+                    </ul>
+                </div>
+
+                <!-- Animal Medicines -->
+                <div class="category-card animal-category" id="animal-med">
+                    <div class="category-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h3>Animal Medicines</h3>
+                    <ul class="medicine-list">
+                        <li><i class="fas fa-cow"></i> Cattle & Farm Animals</li>
+                        <li><i class="fas fa-dog"></i> Pet Animals (Dogs/Cats)</li>
+                        <li><i class="fas fa-syringe"></i> Vaccines & Injections</li>
+                        <li><i class="fas fa-pills"></i> Deworming Medicines</li>
+                        <li><i class="fas fa-spray-can"></i> Skin Treatments</li>
+                        <li><i class="fas fa-weight"></i> Nutritional Supplements</li>
+                    </ul>
+                </div>
+
+                <!-- Other Products -->
+                <div class="category-card other-category">
+                    <div class="category-icon">
+                        <i class="fas fa-plus-square"></i>
+                    </div>
+                    <h3>Other Products</h3>
+                    <ul class="medicine-list">
+                        <li><i class="fas fa-band-aid"></i> First Aid Kits</li>
+                        <li><i class="fas fa-thermometer"></i> Medical Equipment</li>
+                        <li><i class="fas fa-crutch"></i> Surgical Items</li>
+                        <li><i class="fas fa-prescription-bottle"></i> Vitamins & Supplements</li>
+                        <li><i class="fas fa-baby"></i> Baby Care Products</li>
+                        <li><i class="fas fa-hand-holding-medical"></i> Personal Care</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">About Harry Medicose</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>Trusted Medical Store in Godikan</h3>
+                        <p>Since 1995, Harry Medicose has been serving the medical needs of Village Godikan and surrounding areas. We provide complete range of medicines for both humans and animals.</p>
+                        
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <i class="fas fa-award"></i>
+                                <div>
+                                    <h4>25+ Years Experience</h4>
+                                    <p>Trusted since 1995</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <h4>Village Service</h4>
+                                    <p>Serving Godikan community</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-truck-medical"></i>
+                                <div>
+                                    <h4>Emergency Delivery</h4>
+                                    <p>Available 24/7</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1586773860418-dc22f8b874bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Store Interior">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Visit Our Store</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Our Address</h3>
+                            <p>Harry Medicose Medical Store</p>
+                            <p>Village Godikan</p>
+                            <p>Sirsa, Haryana - 125055</p>
+                            <p>Near Bus Stand </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Opening Hours</h3>
+                            <p><strong>Regular Hours:</strong> 24/7 </p>
+                            <p><strong>Emergency:</strong> 24/7 Available</p>
+                            <p><strong>Sunday:</strong> Open Full Day</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Contact Us</h3>
+                            <p><strong>Phone:</strong> +91 75040 04977</p>
+                            <p><strong>Emergency:</strong> +91 75040 04977</p>
+                            <p><strong>WhatsApp:</strong> +91 94161 28428</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Location Map</h3>
+                        <p>Village Godikan, Sirsa, Haryana</p>
+                        <button class="direction-btn" onclick="openDirections()">
+                            <i class="fas fa-directions"></i> Get Directions on Google Maps
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Widget -->
+    <div class="emergency-widget">
+        <button class="emergency-floating-btn" onclick="callEmergency()">
+            <i class="fas fa-phone-alt"></i>
+            <span>EMERGENCY</span>
+        </button>
+    </div>
+
+    <!-- Prescription Modal -->
+    <div class="modal" id="prescriptionModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2><i class="fas fa-prescription"></i> Order Medicines</h2>
+            
+            <div class="order-options">
+                <button class="order-option" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Order via WhatsApp</span>
+                    <small>Send prescription photo</small>
+                </button>
+                
+                <button class="order-option" onclick="callNow()">
+                    <i class="fas fa-phone"></i>
+                    <span>Call to Order</span>
+                    <small>+91 75040 04977</small>
+                </button>
+                
+                <button class="order-option" onclick="openSMS()">
+                    <i class="fas fa-sms"></i>
+                    <span>SMS Prescription</span>
+                    <small>Send medicine list</small>
+                </button>
+            </div>
+
+            <div class="prescription-form">
+                <h3>Quick Medicine Request</h3>
+                <textarea id="medicineRequest" placeholder="List the medicines you need..."></textarea>
+                <button class="submit-btn" onclick="submitRequest()">Send Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-clinic-medical"></i>
+                        <div>
+                            <h3>HARRY MEDICOSE</h3>
+                            <p>Animal & Human Medicines</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">Trusted medical store in Godikan village providing quality medicines for humans and animals since 1995.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#human-med"><i class="fas fa-caret-right"></i> Human Medicines</a></li>
+                        <li><a href="#animal-med"><i class="fas fa-caret-right"></i> Animal Medicines</a></li>
+                        <li><a href="#about"><i class="fas fa-caret-right"></i> About Store</a></li>
+                        <li><a href="#contact"><i class="fas fa-caret-right"></i> Store Location</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Village Godikan, Sirsa, Haryana</li>
+                        <li><i class="fas fa-phone"></i> +91 75040 04977</li>
+                        <li><i class="fab fa-whatsapp"></i> +91 75040 04977</li>
+                        <li><i class="fas fa-clock"></i> 8AM-10PM | Emergency: 24/7</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Emergency Contacts</h4>
+                    <ul class="emergency-contacts">
+                        <li>Ambulance: 102</li>
+                        <li>Police: 100</li>
+                        <li>Fire: 101</li>
+                        <li>Poison Control: 1800-111-111</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Harry Medicose. All rights reserved. | Village Godikan, Sirsa, Haryana</p>
+                <p>Licensed Medical Store | GST No: 06ABCDE1234F2Z5</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // DOM Elements
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const prescriptionModal = document.getElementById('prescriptionModal');
+        const emergencyFloatingBtn = document.querySelector('.emergency-floating-btn');
+
+        // Mobile Menu Toggle
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('.nav-container') && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Modal Functions
+        function openPrescriptionModal() {
+            prescriptionModal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            prescriptionModal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            if (event.target === prescriptionModal) {
+                closeModal();
+            }
+        });
+
+        // Contact Functions
+        function callNow() {
+            window.location.href = 'tel:+917504004977';
+        }
+
+        function callEmergency() {
+            if (confirm('Call Emergency Number: +91 75040 04977?')) {
+                window.location.href = 'tel:+917504004977';
+            }
+        }
+
+        function openWhatsApp() {
+            const message = encodeURIComponent('Hello Harry Medicose, I need medicines. Please help.');
+            window.open(`https://wa.me/917504004977?text=${message}`, '_blank');
+        }
+
+        function openSMS() {
+            window.location.href = 'sms:+917504004977?body=Medicine%20Order%20Request';
+        }
+
+        function openDirections() {
+            // Google Maps link for Village Godikan, Sirsa
+            window.open('https://www.google.com/maps?q=Village+Godikan,+Sirsa,+Haryana', '_blank');
+        }
+
+        // Medicine Request Submission
+        function submitRequest() {
+            const medicineRequest = document.getElementById('medicineRequest').value;
+            
+            if (!medicineRequest.trim()) {
+                alert('Please enter the medicines you need.');
+                return;
+            }
+            
+            const message = encodeURIComponent(`Medicine Request:\n\n${medicineRequest}\n\nPlease contact me for delivery.`);
+            
+            // Open WhatsApp with the medicine list
+            window.open(`https://wa.me/917504004977?text=${message}`, '_blank');
+            
+            // Close modal and clear field
+            closeModal();
+            document.getElementById('medicineRequest').value = '';
+            
+            alert('Your request has been prepared for WhatsApp. Please send it to complete your order.');
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Highlight current section in navigation
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    document.querySelector(`.nav-menu a[href="#${sectionId}"]`)?.classList.add('active');
+                } else {
+                    document.querySelector(`.nav-menu a[href="#${sectionId}"]`)?.classList.remove('active');
+                }
+            });
+        });
+
+        // Emergency floating button animation
+        let emergencyPulse;
+        function startEmergencyPulse() {
+            emergencyPulse = setInterval(() => {
+                emergencyFloatingBtn.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    emergencyFloatingBtn.style.transform = 'scale(1)';
+                }, 500);
+            }, 2000);
+        }
+
+        function stopEmergencyPulse() {
+            clearInterval(emergencyPulse);
+        }
+
+        // Start pulse animation
+        startEmergencyPulse();
+
+        // Add hover effect for emergency button
+        emergencyFloatingBtn.addEventListener('mouseenter', stopEmergencyPulse);
+        emergencyFloatingBtn.addEventListener('mouseleave', startEmergencyPulse);
+
+        // Form validation for contact form if added later
+        function validateForm(form) {
+            const inputs = form.querySelectorAll('input[required], textarea[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.style.borderColor = 'var(--emergency-red)';
+                    isValid = false;
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Initialize tooltips
+        function initTooltips() {
+            const tooltipElements = document.querySelectorAll('[data-tooltip]');
+            
+            tooltipElements.forEach(element => {
+                element.addEventListener('mouseenter', (e) => {
+                    const tooltipText = element.getAttribute('data-tooltip');
+                    const tooltip = document.createElement('div');
+                    tooltip.className = 'tooltip';
+                    tooltip.textContent = tooltipText;
+                    document.body.appendChild(tooltip);
+                    
+                    const rect = element.getBoundingClientRect();
+                    tooltip.style.left = `${rect.left + rect.width / 2}px`;
+                    tooltip.style.top = `${rect.top - 10}px`;
+                    tooltip.style.transform = 'translate(-50%, -100%)';
+                });
+                
+                element.addEventListener('mouseleave', () => {
+                    const tooltip = document.querySelector('.tooltip');
+                    if (tooltip) {
+                        tooltip.remove();
+                    }
+                });
+            });
+        }
+
+        // Add CSS for tooltips dynamically
+        const tooltipStyle = document.createElement('style');
+        tooltipStyle.textContent = `
+            .tooltip {
+                position: fixed;
+                background: var(--text-dark);
+                color: white;
+                padding: 8px 12px;
+                border-radius: 4px;
+                font-size: 12px;
+                z-index: 10000;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+            
+            .tooltip::after {
+                content: '';
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                margin-left: -5px;
+                border-width: 5px;
+                border-style: solid;
+                border-color: var(--text-dark) transparent transparent transparent;
+            }
+        `;
+        document.head.appendChild(tooltipStyle);
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initTooltips();
+            
+            // Add data-tooltip to elements
+            document.querySelectorAll('.emergency-btn').forEach(btn => {
+                btn.setAttribute('data-tooltip', '24/7 Emergency Service');
+            });
+            
+            document.querySelectorAll('.whatsapp-btn').forEach(btn => {
+                btn.setAttribute('data-tooltip', 'Order via WhatsApp');
+            });
+            
+            document.querySelectorAll('.btn-prescription').forEach(btn => {
+                btn.setAttribute('data-tooltip', 'Upload Prescription & Order');
+            });
+        });
+
+        // Auto-hide emergency alert after 10 seconds
+        setTimeout(() => {
+            const emergencyAlert = document.querySelector('.emergency-alert');
+            if (emergencyAlert) {
+                emergencyAlert.style.opacity = '0';
+                emergencyAlert.style.transform = 'translateY(-100%)';
+                emergencyAlert.style.transition = 'all 0.5s ease';
+                
+                setTimeout(() => {
+                    emergencyAlert.style.display = 'none';
+                }, 500);
+            }
+        }, 10000);
+
+        // Show emergency alert when scrolling up
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const emergencyAlert = document.querySelector('.emergency-alert');
+            
+            if (scrollTop < lastScrollTop && scrollTop > 100) {
+                // Scrolling up
+                emergencyAlert.style.display = 'flex';
+                emergencyAlert.style.opacity = '1';
+                emergencyAlert.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
